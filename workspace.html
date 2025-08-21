@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Workspace - PearlyMoon Pages</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #1a1a2e;
+      color: white;
+      text-align: center;
+    }
+    header {
+      background: #0f3460;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .workspace {
+      margin: 30px auto;
+      max-width: 800px;
+      background: #16213e;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+    .notebook {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      margin: 10px 0;
+      background: #0f3460;
+      border-radius: 10px;
+    }
+    .notebook img {
+      height: 80px;
+      border-radius: 8px;
+      margin-right: 15px;
+    }
+    .preview {
+      opacity: 0.5; /* dim so full notebook isn’t visible */
+      pointer-events: none;
+    }
+    .btn {
+      background: #e94560;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+    }
+    .btn:hover {
+      background: #ff6b81;
+    }
+  </style>
+</head>
+<body>
+
+  <header>📓 My Workspace</header>
+
+  <div class="workspace">
+    <h2>Welcome to your personal notebook space!</h2>
+    <p>You’ll see your purchased notebooks here. (Previews only for safety ✨)</p>
+
+    <div class="notebook">
+      <img src="notebook1.jpg" class="preview" alt="Notebook Preview">
+      <span>Moonlit Journal (Purchased)</span>
+    </div>
+
+    <div class="notebook">
+      <img src="notebook2.jpg" class="preview" alt="Notebook Preview">
+      <span>Dark Aesthetic Notebook (Purchased)</span>
+    </div>
+
+    <button class="btn" onclick="window.location.href='gallery.html'">🔙 Back to Gallery</button>
+  </div>
+
+</body>
+</html>

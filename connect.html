@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PearlyMoon Pages Connect</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ffe6f7, #e6f0ff);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+header {
+  background: #fff;
+  padding: 1rem 2rem;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+  font-size: 2.5rem;
+}
+.container {
+  display: flex;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  gap: 2rem;
+}
+.contacts, .chat {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  padding: 1rem;
+}
+.contacts {
+  flex: 1;
+  max-width: 250px;
+}
+.contacts h2 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+  margin-bottom: 1rem;
+}
+.contact {
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: background 0.2s;
+}
+.contact:hover { background: #f0e6ff; }
+.contact.active { background: #dcd4fa; }
+
+.chat {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  height: 500px;
+}
+.chat h2 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+}
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background: #f9f9f9;
+}
+textarea {
+  width: 100%;
+  height: 80px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  resize: none;
+}
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #5a4e7c;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 0.5rem;
+}
+button:hover { background: #8b5cf6; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌙 PearlyMoon Pages Connect</h1>
+</header>
+
+<div class="container">
+  <div class="contacts">
+    <h2>Contacts</h2>
+    <div id="contactList">
+      <!-- Contacts added here -->
+    </div>
+    <h2>Group</h2>
+    <div id="groupChat" class="contact active">Team Group 🌟</div>
+  </div>
+
+  <div class="chat">
+    <h2 id="chatTitle">Team Group 🌟</h2>
+    <div id="messages"></div>
+    <textarea id="chatInput" placeholder="Type a message..."></textarea>
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+let username = "";
+while(!username || (username.toLowerCase() !== "pearlymoonpages manager" && username.toLowerCase() !== "pearlymoonpages connect")) {
+  username = prompt("Enter your manager code (pearlymoonpages manager / pearlymoonpages connect):");
+}
+
+let contacts = []; // List of all managers
+let messages = { group: [] }; // Store group messages
+let privateMessages = {}; // Store 1-on-1 messages
+
+// Add current user automatically
+if(!contacts.includes(username)) contacts.push(username);
+
+// Helper: add contact div
+function renderContacts(){
+  const list = document.getElementById('contactList');
+  list.innerHTML = '';
+  contacts.forEach(user => {
+    if(user !== username){
+      const div = document.createElement('div');
+      div.textContent = user;
+      div.classList.add('contact');
+      div.onclick = () => selectContact(user);
+      list.appendChild(div);
+      if(!privateMessages[user]) privateMessages[user] = [];
+    }
+  });
+}
+renderContacts();
+
+// Chat state
+let activeChat = 'group';
+
+function selectContact(user){
+  activeChat = user;
+  document.getElementById('chatTitle').innerText = "Chat with " + user;
+  document.querySelectorAll('.contact').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  renderMessages();
+}
+
+function renderMessages(){
+  const container = document.getElementById('messages');
+  container.innerHTML = '';
+  let msgs = activeChat === 'group' ? messages.group : privateMessages[activeChat];
+  msgs.forEach(m => {
+    const div = document.createElement('div');
+    div.innerHTML = `<b>${m.sender}:</b> ${m.text}`;
+    container.appendChild(div);
+  });
+  container.scrollTop = container.scrollHeight;
+}
+
+function sendMessage(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  if(activeChat === 'group'){
+    messages.group.push({ sender: username, text });
+  } else {
+    privateMessages[activeChat].push({ sender: username, text });
+    if(!privateMessages[activeChat].includes(username)) privateMessages[activeChat].push({ sender: activeChat, text: ""});
+  }
+  input.value = '';
+  renderMessages();
+}
+
+// Add new manager dynamically (simulate auto-sync)
+function addManager(newManager){
+  if(!contacts.includes(newManager)){
+    contacts.push(newManager);
+    renderContacts();
+    privateMessages[newManager] = [];
+    // Add this manager to group chat automatically
+    messages.group.push({ sender: "System", text: newManager + " joined the team."});
+    renderMessages();
+  }
+}
+
+// Example: simulate another manager joining
+// addManager("manager2"); // Uncomment to test
+
+renderMessages();
+</script>
+
+</body>
+</html>

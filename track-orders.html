@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PearlyMoon Pages - Track Orders & Sales</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ffe6f7, #e6f0ff);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+header {
+  background: #fff;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+  font-size: 2.5rem;
+}
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+th {
+  background: #a78bfa;
+  color: white;
+  font-family: 'Dancing Script', cursive;
+}
+tr:nth-child(even) {
+  background: #f9f9f9;
+}
+tr.sent {
+  background-color: #d4f0d4;
+}
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #5a4e7c;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background: #8b5cf6;
+}
+input {
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+.add-order-section {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌙 Track Orders & Sales</h1>
+  <p>Add dummy orders to see how customers’ purchases appear ✨</p>
+</header>
+
+<div class="container">
+
+  <div class="add-order-section">
+    <h2>Add New Order</h2>
+    <input type="text" id="customerName" placeholder="Customer Name (dummy name)">
+    <input type="text" id="items" placeholder="Items (comma separated)">
+    <input type="number" id="totalPrice" placeholder="Total Price (AED)">
+    <button onclick="addOrder()">Add Order</button>
+  </div>
+
+  <table id="ordersTable">
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Items</th>
+        <th>Total Price</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="ordersBody">
+      <!-- Orders will appear here -->
+    </tbody>
+  </table>
+
+  <div id="customerTotals">
+    <!-- Total amount per customer will appear here -->
+  </div>
+
+</div>
+
+<script>
+let orders = []; // start empty
+
+function renderOrders(){
+  const tbody = document.getElementById('ordersBody');
+  tbody.innerHTML = '';
+  orders.forEach((order, index) => {
+    const row = document.createElement('tr');
+    row.className = order.status === "Sent" ? "sent" : "";
+    row.innerHTML = `
+      <td>${order.customer}</td>
+      <td>${order.items.join(", ")}</td>
+      <td>${order.total} AED</td>
+      <td>${order.status}</td>
+      <td><button onclick="markSent(${index})">Mark as Sent</button></td>
+    `;
+    tbody.appendChild(row);
+  });
+  renderCustomerTotals();
+}
+
+function markSent(index){
+  orders[index].status = "Sent";
+  renderOrders();
+}
+
+function addOrder(){
+  const customer = document.getElementById('customerName').value.trim();
+  const itemsText = document.getElementById('items').value.trim();
+  const total = parseFloat(document.getElementById('totalPrice').value);
+
+  if(!customer || !itemsText || isNaN(total)){
+    alert("Please fill in all fields correctly.");
+    return;
+  }
+
+  const items = itemsText.split(',').map(i => i.trim());
+  orders.push({customer, items, total, status: "Pending"});
+  document.getElementById('customerName').value = '';
+  document.getElementById('items').value = '';
+  document.getElementById('totalPrice').value = '';
+  renderOrders();
+}
+
+function renderCustomerTotals(){
+  const totalsDiv = document.getElementById('customerTotals');
+  const totals = {};
+  orders.forEach(order => {
+    if(!totals[order.customer]) totals[order.customer] = 0;
+    totals[order.customer] += order.total;
+  });
+
+  let html = "<h3>Total Amount Ordered per Customer:</h3><ul>";
+  for(const cust in totals){
+    html += `<li>${cust}: ${totals[cust]} AED</li>`;
+  }
+  html += "</ul>";
+  totalsDiv.innerHTML = html;
+}
+
+// Initial render
+renderOrders();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PearlyMoon Pages - MoonMail Chat</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ffe6f7, #e6f0ff);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+header {
+  background: #fff;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+  font-size: 2.5rem;
+}
+.container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+th {
+  background: #a78bfa;
+  color: white;
+  font-family: 'Dancing Script', cursive;
+}
+tr:nth-child(even) {background: #f9f9f9;}
+input, textarea, select {
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #5a4e7c;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background: #8b5cf6;
+}
+.chat-section {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌙 MoonMail Chat</h1>
+  <p>View customer messages and reply directly ✨</p>
+</header>
+
+<div class="container">
+
+  <div class="chat-section">
+    <h2>Send Message to Customer</h2>
+    <input type="text" id="replyTo" placeholder="Customer Username">
+    <textarea id="replyMessage" placeholder="Type your message here"></textarea>
+    <button onclick="sendMessage()">Send Message</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Message</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="chatBody">
+      <!-- Messages appear here -->
+    </tbody>
+  </table>
+
+  <div class="chat-section">
+    <h2>Add Customer Message (Test / Simulate)</h2>
+    <input type="text" id="customerName" placeholder="Customer Username">
+    <textarea id="customerMessage" placeholder="Customer's message"></textarea>
+    <button onclick="addCustomerMessage()">Add Customer Message</button>
+  </div>
+
+</div>
+
+<script>
+let messages = [];
+
+function renderMessages(){
+  const tbody = document.getElementById('chatBody');
+  tbody.innerHTML = '';
+  messages.forEach(msg => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${msg.user}</td>
+      <td>${msg.text}</td>
+      <td>${msg.status}</td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+function addCustomerMessage(){
+  const user = document.getElementById('customerName').value.trim();
+  const text = document.getElementById('customerMessage').value.trim();
+  if(!user || !text){
+    alert("Please enter customer name and message.");
+    return;
+  }
+  messages.push({user, text, status: "Customer"});
+  document.getElementById('customerName').value = '';
+  document.getElementById('customerMessage').value = '';
+  renderMessages();
+}
+
+function sendMessage(){
+  const user = document.getElementById('replyTo').value.trim();
+  const text = document.getElementById('replyMessage').value.trim();
+  if(!user || !text){
+    alert("Please enter customer username and message to send.");
+    return;
+  }
+  messages.push({user, text, status: "Sent by Admin"});
+  document.getElementById('replyTo').value = '';
+  document.getElementById('replyMessage').value = '';
+  renderMessages();
+}
+
+// Initial render
+renderMessages();
+</script>
+
+</body>
+</html>

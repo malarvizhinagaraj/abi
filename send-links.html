@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PearlyMoon Pages - Send Download Links</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ffe6f7, #e6f0ff);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+header {
+  background: #fff;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+  font-size: 2.5rem;
+}
+.container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+th, td {
+  padding: 12px;
+  text-align: center;
+}
+th {
+  background: #a78bfa;
+  color: white;
+  font-family: 'Dancing Script', cursive;
+}
+tr:nth-child(even) {background: #f9f9f9;}
+tr.sent {background-color: #d4f0d4;}
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #5a4e7c;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background: #8b5cf6;
+}
+input {
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  width: 100%;
+}
+.add-order-section {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌙 Send Download Links</h1>
+  <p>Manage orders and send notebook download links ✨</p>
+</header>
+
+<div class="container">
+
+  <div class="add-order-section">
+    <h2>Add New Order for Testing</h2>
+    <input type="text" id="customerName" placeholder="Customer Name (dummy)">
+    <input type="text" id="notebookName" placeholder="Notebook Name">
+    <input type="text" id="downloadLink" placeholder="Download Link (URL)">
+    <button onclick="addOrder()">Add Order</button>
+  </div>
+
+  <table id="ordersTable">
+    <thead>
+      <tr>
+        <th>Customer</th>
+        <th>Notebook</th>
+        <th>Download Link</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="ordersBody">
+      <!-- Orders appear here -->
+    </tbody>
+  </table>
+
+</div>
+
+<script>
+let orders = []; // start empty
+
+function renderOrders(){
+  const tbody = document.getElementById('ordersBody');
+  tbody.innerHTML = '';
+  orders.forEach((order, index) => {
+    const row = document.createElement('tr');
+    row.className = order.status === "Sent" ? "sent" : "";
+    row.innerHTML = `
+      <td>${order.customer}</td>
+      <td>${order.notebook}</td>
+      <td><a href="${order.link}" target="_blank">${order.link}</a></td>
+      <td>${order.status}</td>
+      <td><button onclick="sendLink(${index})">Send Link</button></td>
+    `;
+    tbody.appendChild(row);
+  });
+}
+
+function sendLink(index){
+  const order = orders[index];
+  if(order.status === "Sent"){
+    alert("Link already sent!");
+    return;
+  }
+  // Simulate sending link
+  alert(`Download link sent to ${order.customer}:\n${order.link}`);
+  order.status = "Sent";
+  renderOrders();
+}
+
+function addOrder(){
+  const customer = document.getElementById('customerName').value.trim();
+  const notebook = document.getElementById('notebookName').value.trim();
+  const link = document.getElementById('downloadLink').value.trim();
+
+  if(!customer || !notebook || !link){
+    alert("Please fill in all fields.");
+    return;
+  }
+
+  orders.push({customer, notebook, link, status: "Pending"});
+  document.getElementById('customerName').value = '';
+  document.getElementById('notebookName').value = '';
+  document.getElementById('downloadLink').value = '';
+  renderOrders();
+}
+
+// Initial render
+renderOrders();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>PearlyMoon Pages 🌙✨</title>
+  <style>
+    body { font-family: 'Segoe Script', cursive; background: #fffaf0; text-align: center; padding: 50px; color: #4b3b6c; }
+    h1 { font-size: 3em; color: #8a2be2; }
+    p { font-size: 1.2em; margin-bottom: 30px; }
+    input { padding: 10px; font-size: 16px; border: 2px solid #dda0dd; border-radius: 8px; width: 250px; }
+    button { padding: 12px 25px; font-size: 16px; border-radius: 8px; border: none; background: #ffb6c1; color: #fff; cursor: pointer; margin-left: 10px; transition: 0.3s; }
+    button:hover { background: #dda0dd; }
+    .moon { font-size: 2em; color: #f5f5f5; text-shadow: 0 0 10px #f0f8ff; margin-bottom: 20px; display: inline-block; transform: rotate(-20deg); }
+    .pearl { display: inline-block; width: 15px; height: 15px; background: #fdf5e6; border-radius: 50%; margin: 0 3px; box-shadow: 0 0 5px #fff; }
+    .error { color: #ff4500; margin-top: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="moon">🌙</div>
+  <div class="pearl"></div><div class="pearl"></div><div class="pearl"></div>
+
+  <h1>PearlyMoon Pages</h1>
+  <p>Enter your username / codename to begin your magical journey ✨</p>
+
+  <input type="text" id="username" placeholder="e.g., unicorn123">
+  <button onclick="checkUsername()">Enter</button>
+  <div class="error" id="errorMsg"></div>
+
+  <script>
+    function checkUsername() {
+      const user = document.getElementById('username').value.trim().toLowerCase();
+      const errorMsg = document.getElementById('errorMsg');
+      if(!user){
+        errorMsg.textContent = "Please enter a username!";
+        return;
+      }
+      if(user === 'pearlymoonpages manager'){
+        window.location.href = 'admin.html';
+      } else if(user === 'pearlymoonpages connect'){
+        window.location.href = 'connect.html';
+      } else {
+        window.location.href = 'gallery.html?user=' + encodeURIComponent(user);
+      }
+    }
+  </script>
+</body>
+</html>

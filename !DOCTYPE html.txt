@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PearlyMoon Pages - Gallery</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ffe6f7, #e6f0ff);
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+  font-size: 2rem;
+}
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #5a4e7c;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover {
+  background: #8b5cf6;
+}
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  height: 150px;
+  object-fit: cover;
+}
+#workspace {
+  background: #fff;
+  padding: 1rem;
+  margin-top: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+#workspace h2 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+}
+#moonmailChat {
+  display: none;
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  height: 400px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 1rem;
+  z-index: 1000;
+  flex-direction: column;
+}
+#moonmailChat textarea {
+  width: 100%;
+  height: 100px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+}
+#moonmailChat button {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+#moonmailMessages {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 0.5rem;
+  border: 1px solid #eee;
+  padding: 0.5rem;
+  border-radius: 10px;
+  background: #f9f9f9;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <button onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+  <h1>PearlyMoon Pages</h1>
+  <button onclick="toggleMoonMail()">🌙 MoonMail</button>
+</header>
+
+<div class="container">
+  <h2>Your Username: <span id="usernameDisplay"></span></h2>
+
+  <div class="grid" id="productGrid">
+    <!-- Add your notebooks here -->
+    <!-- Example format:
+    <div class="card">
+      <img src="path_to_image.jpg" alt="Notebook">
+      <h3>Notebook Name</h3>
+      <p>Price: 3 AED</p>
+      <button onclick="addToCart('Notebook Name', 3)">Add to Cart</button>
+    </div>
+    -->
+  </div>
+
+  <div id="workspace">
+    <h2>My Notebooks</h2>
+    <ul id="myNotebooks">
+      <!-- Purchased notebooks appear here -->
+    </ul>
+    <button onclick="goToGallery()">Go to Gallery</button>
+  </div>
+</div>
+
+<!-- MoonMail Chat -->
+<div id="moonmailChat">
+  <h3>MoonMail</h3>
+  <div id="moonmailMessages">
+    <!-- Messages appear here -->
+  </div>
+  <textarea id="moonmailInput" placeholder="Type your message..."></textarea>
+  <button onclick="sendMoonMail()">Send</button>
+</div>
+
+<script>
+let username = "";
+while(!username || username.toLowerCase() === "pearlymoonpages manager" || username.toLowerCase() === "pearlymoonpages connect") {
+  username = prompt("Choose a dummy username (do NOT use your real name):");
+}
+document.getElementById('usernameDisplay').innerText = username;
+
+let cart = [];
+let myNotebooks = [];
+
+function addToCart(name, price){
+  cart.push({name, price});
+  document.getElementById('cartCount').innerText = cart.length;
+  alert(name + " added to cart!");
+}
+
+function toggleCart(){
+  if(cart.length === 0){
+    alert("Your cart is empty.");
+    return;
+  }
+  let order = "Order Summary:\n";
+  cart.forEach(item => order += item.name + " - " + item.price + " AED\n");
+  if(confirm(order + "\nPlace Order?")){
+    cart.forEach(item => myNotebooks.push(item.name));
+    cart = [];
+    document.getElementById('cartCount').innerText = 0;
+    renderMyNotebooks();
+    alert("Order sent! Admin will contact you via MoonMail.");
+  }
+}
+
+function renderMyNotebooks(){
+  const list = document.getElementById('myNotebooks');
+  list.innerHTML = '';
+  myNotebooks.forEach(nb => {
+    const li = document.createElement('li');
+    li.textContent = nb;
+    list.appendChild(li);
+  });
+}
+
+function goToGallery(){
+  window.scrollTo(0,0);
+}
+
+function toggleMoonMail(){
+  const chat = document.getElementById('moonmailChat');
+  chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
+}
+
+let messages = [];
+
+function sendMoonMail(){
+  const text = document.getElementById('moonmailInput').value.trim();
+  if(!text){
+    alert("Enter a message.");
+    return;
+  }
+  messages.push({user: username, text});
+  document.getElementById('moonmailInput').value = '';
+  renderMoonMail();
+}
+
+function renderMoonMail(){
+  const container = document.getElementById('moonmailMessages');
+  container.innerHTML = '';
+  messages.forEach(msg => {
+    const div = document.createElement('div');
+    div.innerHTML = `<b>${msg.user}:</b> ${msg.text}`;
+    container.appendChild(div);
+  });
+}
+
+// Initial render
+renderMyNotebooks();
+renderMoonMail();
+</script>
+
+</body>
+</html>

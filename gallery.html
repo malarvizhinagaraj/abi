@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PearlyMoon Pages - Gallery</title>
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #ffe6f7, #e6f0ff);
+  margin: 0; padding: 0;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #fff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+header h1 {
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+  font-size: 2rem;
+}
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 12px;
+  background: #5a4e7c;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+button:hover { background: #8b5cf6; }
+
+.container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+.card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+}
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  height: 150px;
+  object-fit: cover;
+}
+
+#cartModal, #moonMailModal {
+  display: none;
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 1rem;
+  z-index: 1000;
+}
+#cartModal h3, #moonMailModal h3 {
+  margin-top:0;
+  font-family: 'Dancing Script', cursive;
+  color: #5a4e7c;
+}
+.cart-item, .message {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.cart-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 0.5rem;
+}
+.message { flex-direction: column; }
+.message b { font-size: 0.9rem; }
+textarea { width: 100%; height: 60px; border-radius: 10px; margin-top: 0.5rem; padding: 0.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <button onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    <button onclick="toggleMoonMail()">💬 MoonMail</button>
+  </div>
+  <h1>PearlyMoon Pages</h1>
+</header>
+
+<div class="container">
+  <div class="grid" id="productGrid">
+    <!-- Empty initially -->
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div id="cartModal">
+  <h3>Your Cart</h3>
+  <div id="cartItems"></div>
+  <button onclick="placeOrder()">Place Order</button>
+</div>
+
+<!-- MoonMail Modal -->
+<div id="moonMailModal">
+  <h3>MoonMail 🌙</h3>
+  <div id="messages"></div>
+  <textarea id="moonInput" placeholder="Type your message..."></textarea>
+  <button onclick="sendMoonMail()">Send</button>
+</div>
+
+<script>
+// Dummy username
+let username = "";
+while(!username){ username = prompt("Choose a dummy username (do NOT use your real name):"); }
+
+// --- CART ---
+let cart = [];
+let adminOrders = [];
+
+function addToCart(name, price, img){
+  cart.push({name, price, img});
+  document.getElementById('cartCount').innerText = cart.length;
+  alert(name + " added to cart!");
+}
+
+function toggleCart(){
+  const modal = document.getElementById('cartModal');
+  modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+  renderCart();
+}
+function renderCart(){
+  const container = document.getElementById('cartItems');
+  container.innerHTML = '';
+  cart.forEach(item => {
+    const div = document.createElement('div');
+    div.classList.add('cart-item');
+    div.innerHTML = `<img src="${item.img}" alt="${item.name}"><div>${item.name} - ${item.price} AED</div>`;
+    container.appendChild(div);
+  });
+}
+function placeOrder(){
+  if(cart.length === 0){ alert("Cart is empty!"); return; }
+  adminOrders.push({user: username, order: [...cart]});
+  alert("Order sent to admin!");
+  cart = [];
+  document.getElementById('cartCount').innerText = 0;
+  renderCart();
+  console.log("Admin received orders:", adminOrders);
+}
+
+// --- MOONMAIL ---
+let messagesData = [];
+
+function toggleMoonMail(){
+  const modal = document.getElementById('moonMailModal');
+  modal.style.display = modal.style.display === 'block' ? 'none' : 'block';
+  renderMoonMail();
+}
+
+function sendMoonMail(){
+  const input = document.getElementById('moonInput');
+  const text = input.value.trim();
+  if(!text) return;
+  messagesData.push({sender: username, text});
+  input.value = '';
+  renderMoonMail();
+  console.log("MoonMail messages:", messagesData); // admin can view this
+}
+
+function renderMoonMail(){
+  const container = document.getElementById('messages');
+  container.innerHTML = '';
+  messagesData.forEach(m => {
+    const div = document.createElement('div');
+    div.classList.add('message');
+    div.innerHTML = `<b>${m.sender}:</b> ${m.text}`;
+    container.appendChild(div);
+  });
+}
+
+// --- Example to add products dynamically later ---
+const productGrid = document.getElementById('productGrid');
+let exampleNotebooks = [
+  // {name: "Notebook 1", price: 3, img: "notebook1.jpg"}
+];
+exampleNotebooks.forEach(nb => {
+  const div = document.createElement('div');
+  div.classList.add('card');
+  div.innerHTML = `<img src="${nb.img}" alt="${nb.name}"><h3>${nb.name}</h3><p>Price: ${nb.price} AED</p>
+  <button onclick="addToCart('${nb.name}',${nb.price},'${nb.img}')">Add to Cart</button>`;
+  productGrid.appendChild(div);
+});
+</script>
+
+</body>
+</html>

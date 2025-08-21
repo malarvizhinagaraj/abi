@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PearlyMoon Manager</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #ffe6f7, #e6f0ff);
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #fff;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      font-size: 2rem;
+      color: #5a4e7c;
+      letter-spacing: 2px;
+    }
+    .manager-container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #444;
+    }
+    .card a {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: 12px;
+      background: #a78bfa;
+      color: white;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+    .card a:hover {
+      background: #8b5cf6;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌙 PearlyMoon Manager</h1>
+    <p>Manage your notebooks, sales, and customers in style 💖</p>
+  </header>
+
+  <div class="manager-container">
+    <div class="card">
+      <h2>📦 Track Orders & Sales</h2>
+      <a href="track-orders.html">Open</a>
+    </div>
+    <div class="card">
+      <h2>📤 Upload / Update Designs</h2>
+      <a href="upload-designs.html">Upload</a>
+    </div>
+    <div class="card">
+      <h2>🔗 Send Download Links</h2>
+      <a href="send-links.html">Send</a>
+    </div>
+    <div class="card">
+      <h2>💎 Manage Bundles & Prices</h2>
+      <a href="manage-bundles.html">Manage</a>
+    </div>
+    <div class="card">
+      <h2>📧 MoonMail Chat</h2>
+      <a href="moonmail-chat.html">Chat</a>
+    </div>
+    <div class="card">
+      <h2>📂 Categories</h2>
+      <a href="categories.html">Organize</a>
+    </div>
+  </div>
+</body>
+</html>
